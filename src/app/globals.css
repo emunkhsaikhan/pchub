@@ -1,0 +1,537 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  /* The header fits on one row from here up; below it the nav docks to the bottom. */
+  --breakpoint-nav: 75rem;
+
+  /* Motion. Strong curves: the built-in ones are too weak for UI.
+     ease-out: entering, hover, press. ease-in-out: things moving on screen. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-soft: var(--soft);
+  --color-glass: var(--glass);
+  --color-line: var(--line);
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+  --color-accent: var(--accent);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-hero: var(--hero);
+  --color-hero-ink: var(--hero-ink);
+  --color-hero-mute: var(--hero-mute);
+  --color-hero-kicker: var(--hero-kicker);
+  --color-alert: var(--alert);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Figma sets headings in Inter Bold at -2% tracking. Swap this one line to
+     change the heading face (the first canvas used Inter Tight). */
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --shadow-glass: var(--shade);
+}
+
+/* PCHUB colors — the `light/*` variables from Figma. */
+:root {
+  color-scheme: light;
+  --bg: #e9edf2;
+  --grid: rgba(40, 52, 72, 0.05);
+  --glass: rgba(255, 255, 255, 0.58);
+  --line: rgba(255, 255, 255, 0.85);
+  /* Glass, as Figma draws it: the drop shadow shows through the 58% white,
+     greying the body a little more toward the bottom, and a bright rim runs
+     just inside the left and bottom edges (none on the top or right). The
+     shadows are offset left/down so they only light those two edges. */
+  --glass-tint: linear-gradient(rgba(31, 38, 51, 0.05), rgba(31, 38, 51, 0.13));
+  --glass-rim:
+    inset 0.5px -0.5px 0 rgba(255, 255, 255, 0.45),
+    inset 6px -6px 8px -6px rgba(255, 255, 255, 0.3);
+  --shade:
+    0 18px 38px -14px rgba(31, 38, 51, 0.38), 0 3px 10px -3px rgba(31, 38, 51, 0.14);
+  --ink: #1f2633;
+  --mute: #566072;
+  --soft: rgba(31, 38, 51, 0.06);
+  --btn: #f1c3aa;
+  --btn-ink: #4a2614;
+  --accent: #b5532c;
+  --teal: #4fa79f;
+  --teal-soft: rgba(79, 167, 159, 0.16);
+  --orb-a: #f6c9b2;
+  --orb-b: #bfe3de;
+  --hero: #222a37;
+  --hero-ink: #f3f5f8;
+  --hero-mute: #b7c0cd;
+  --hero-kicker: #8fc9c2;
+  --alert: #e06a4e;
+  --focus: var(--ink);
+}
+
+/* Dark variant of the Home palette, from the first design canvas. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a2029;
+  --grid: rgba(255, 255, 255, 0.035);
+  --glass: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.1);
+  --glass-tint: linear-gradient(rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.12));
+  --glass-rim:
+    inset 0.5px -0.5px 0 rgba(255, 255, 255, 0.04),
+    inset 6px -6px 8px -6px rgba(255, 255, 255, 0.03);
+  --shade:
+    0 18px 40px -14px rgba(0, 0, 0, 0.6), 0 3px 10px -3px rgba(0, 0, 0, 0.3);
+  --ink: #e4e8ef;
+  --mute: #a3acbb;
+  --soft: rgba(255, 255, 255, 0.06);
+  --btn: #e6a585;
+  --btn-ink: #2b1408;
+  --accent: #eba383;
+  --teal: #7cc7bf;
+  --teal-soft: rgba(124, 199, 191, 0.16);
+  --orb-a: #7a4a36;
+  --orb-b: #2f5b57;
+  --hero: #283243;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    color: var(--ink);
+    transition:
+      background-color 0.5s,
+      color 0.5s;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--btn);
+    color: var(--btn-ink);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* Page gutter: 1280px of content, as on the 1440 frame. */
+@utility shell {
+  --shell-pad: 1rem;
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(80rem + 2 * var(--shell-pad));
+  padding-inline: var(--shell-pad);
+
+  @media (width >= 48rem) {
+    --shell-pad: 1.5rem;
+  }
+}
+
+/* Every surface on the site is glass: #fff at 58% (light) over a blur. */
+@utility glass {
+  background: var(--glass-tint), var(--glass);
+  border: 1px solid var(--line);
+  border-top-color: transparent;
+  border-right-color: transparent;
+  box-shadow: var(--glass-rim), var(--shade);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+}
+
+/* The same glass for a surface inside another one (wells, rows, panels,
+   fields): the rim but no drop shadow or tint, which would stack up on
+   nested layers. */
+@utility glass-inset {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-top-color: transparent;
+  border-right-color: transparent;
+  box-shadow: var(--glass-rim);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+}
+
+/* Cards rise on hover (mouse only: touch fires a hover on tap). */
+@utility lift {
+  transition: transform 250ms var(--ease-out);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-4px);
+    }
+  }
+}
+
+/* A card's photo, which zooms in slightly while its card is hovered. */
+@utility lift-media {
+  transition: transform 300ms var(--ease-out);
+
+  @media (hover: hover) and (pointer: fine) {
+    .lift:hover & {
+      transform: scale(1.04);
+    }
+  }
+}
+
+/* Buttons brighten on hover and press in on tap. */
+@utility press {
+  transition:
+    transform 160ms var(--ease-out),
+    filter 150ms ease;
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      filter: brightness(1.05);
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@layer components {
+  /* Header search: a circle that opens into a field (0.3s ease-out, as prototyped). */
+  .search {
+    display: flex;
+    flex: none;
+    align-items: center;
+    overflow: hidden;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    /* Width, not transform: the nav beside it has to make room. */
+    transition: width 280ms var(--ease-out);
+  }
+
+  .search:has(.search__input:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .search__trigger {
+    display: grid;
+    flex: none;
+    place-items: center;
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: 999px;
+    color: var(--ink);
+  }
+
+  .search__input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1rem;
+    outline: none;
+    opacity: 0;
+    transition: opacity 120ms ease-out;
+  }
+
+  .search__input::placeholder {
+    color: var(--mute);
+  }
+
+  .search__close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-inline: 0.25rem 0.1875rem;
+    border-radius: 999px;
+    background: var(--soft);
+    color: var(--ink);
+    opacity: 0;
+    transition:
+      opacity 120ms ease-out,
+      background-color 150ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .search__trigger {
+      transition: background-color 150ms ease;
+    }
+
+    .search:not([data-open="true"]) .search__trigger:hover,
+    .search__close:hover {
+      background-color: var(--soft);
+    }
+  }
+
+  /* Opening: the field fades in once the pill is mostly open. Closing: it
+     fades out at once, before the pill narrows over it. */
+  .search[data-open="true"] .search__input,
+  .search[data-open="true"] .search__close {
+    opacity: 1;
+    transition-duration: 200ms;
+    transition-delay: 120ms;
+  }
+
+  .header-row > * {
+    transition: opacity 200ms ease-out;
+  }
+
+  @media (width >= 48rem) {
+    .search {
+      width: 68px;
+      height: 68px;
+    }
+
+    .search[data-open="true"] {
+      width: 360px;
+    }
+
+    .search__input {
+      font-size: 0.9375rem;
+    }
+
+    .search__close {
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-inline: 0.5rem 0.6875rem;
+    }
+  }
+
+  /* On phones the open field takes over the whole header row. */
+  @media (width < 48rem) {
+    .search[data-open="true"] {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 10;
+      width: auto;
+    }
+
+    .header-row:has(.search[data-open="true"]) > :not(:has(.search)) {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  /* Footer wordmark: the photo shows through the letters (set inline), and
+     #glass-letters adds the white wash and outline. The gradient stands in
+     until a photo exists. */
+  .footer-wordmark {
+    background-image:
+      radial-gradient(60% 90% at 15% 30%, rgba(241, 195, 170, 0.9), transparent 70%),
+      radial-gradient(55% 90% at 85% 60%, rgba(79, 167, 159, 0.85), transparent 70%),
+      linear-gradient(#566072, #222a37);
+    background-position: center 65%;
+    background-size: cover;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: url(#glass-letters);
+  }
+}
+
+@layer components {
+  /* Sheets and dialogs: a native <dialog> shown with showModal(), so focus
+     stays inside, Escape closes it and the page behind is inert. Opening and
+     closing are transitions (they retarget if toggled quickly); `overlay` and
+     `display` keep the dialog on screen while it animates out. */
+  .sheet {
+    position: fixed;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    max-width: none;
+    max-height: none;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+    transition:
+      translate 340ms var(--ease-drawer),
+      opacity 220ms var(--ease-out),
+      scale 220ms var(--ease-out),
+      overlay 340ms allow-discrete,
+      display 340ms allow-discrete;
+  }
+
+  .sheet::backdrop {
+    background: rgb(17 22 31 / 0.3);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition:
+      opacity 260ms var(--ease-out),
+      overlay 340ms allow-discrete,
+      display 340ms allow-discrete;
+  }
+
+  .sheet[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .sheet[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* Side drawer, from the right. */
+  .sheet--side {
+    inset: 0 0 0 auto;
+    width: min(27rem, 100vw);
+    height: 100dvh;
+    translate: 100% 0;
+  }
+
+  .sheet--side[open] {
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .sheet--side[open] {
+      translate: 100% 0;
+    }
+  }
+
+  /* Centred dialog: grows slightly as it fades in (not anchored to a trigger). */
+  .sheet--center {
+    inset: 0;
+    margin: auto;
+    width: min(30rem, calc(100vw - 2rem));
+    height: fit-content;
+    max-height: calc(100dvh - 2rem);
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  .sheet--center[open] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @starting-style {
+    .sheet--center[open] {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  /* Phones: dialogs rise from the bottom instead. */
+  @media (width < 40rem) {
+    .sheet--center {
+      inset: auto 0 0;
+      margin: 0;
+      width: 100vw;
+      max-height: 88dvh;
+      opacity: 1;
+      scale: 1;
+      translate: 0 100%;
+    }
+
+    .sheet--center[open] {
+      translate: 0 0;
+    }
+
+    @starting-style {
+      .sheet--center[open] {
+        translate: 0 100%;
+      }
+    }
+  }
+
+  html:has(.sheet[open]) {
+    overflow: hidden;
+  }
+
+  /* Pops the cart count when it changes. */
+  .count-pop {
+    animation: count-pop 260ms var(--ease-out);
+  }
+
+  /* Hide the number spinners on quantity and price fields. */
+  .no-spin::-webkit-inner-spin-button,
+  .no-spin::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .no-spin {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+@keyframes count-pop {
+  40% {
+    scale: 1.28;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: fewer, gentler animations, not none. Fades and colour
+   changes stay; anything that moves or resizes happens at once. */
+@media (prefers-reduced-motion: reduce) {
+  .lift,
+  .lift-media,
+  .press,
+  .search {
+    transition-property: opacity, color, background-color, filter;
+  }
+
+  .lift:hover,
+  .lift:hover .lift-media,
+  .press:active {
+    transform: none;
+  }
+
+  /* Sheets fade in place instead of sliding or growing. */
+  .sheet {
+    transition-property: opacity, overlay, display;
+  }
+
+  .sheet--side,
+  .sheet--side[open],
+  .sheet--center,
+  .sheet--center[open] {
+    translate: 0 0;
+    scale: 1;
+  }
+
+  .sheet--side,
+  .sheet--center {
+    opacity: 0;
+  }
+
+  .sheet--side[open],
+  .sheet--center[open] {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .sheet--side[open],
+    .sheet--center[open] {
+      opacity: 0;
+    }
+  }
+
+  .count-pop {
+    animation: none;
+  }
+}
