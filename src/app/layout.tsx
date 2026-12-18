@@ -1,11 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { Suspense } from "react";
-import { CartDrawer } from "@/components/cart/cart-drawer";
-import { CompareTray } from "@/components/site/compare-tray";
-import { Footer } from "@/components/site/footer";
-import { Header } from "@/components/site/header";
-import { UtilityBar } from "@/components/site/utility-bar";
 import { THEME_SCRIPT } from "@/lib/theme-script";
 import "./globals.css";
 
@@ -56,15 +50,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <div className="absolute top-[240px] -right-[320px] size-[920px] rounded-full bg-[radial-gradient(closest-side,var(--orb-b),transparent)] opacity-70" />
           </div>
 
-          <UtilityBar />
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <CartDrawer />
-          {/* usePathname needs a boundary on routes with dynamic params. */}
-          <Suspense fallback={null}>
-            <CompareTray />
-          </Suspense>
+          {/* The shop and the admin each bring their own shell. */}
+          {children}
         </div>
       </body>
     </html>
