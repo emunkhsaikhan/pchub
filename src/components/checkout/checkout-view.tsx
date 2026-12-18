@@ -332,12 +332,17 @@ function Confirmation({ order }: { order: Order }) {
         </ul>
       </div>
 
-      <Link
-        href="/catalog"
-        className="glass press self-center rounded-full px-6 py-3 text-sm font-semibold"
-      >
-        Үргэлжлүүлэн дэлгүүрлэх
-      </Link>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Link
+          href={`/orders/track?order=${order.id}`}
+          className="press rounded-full bg-btn px-6 py-3 text-sm font-semibold text-btn-ink"
+        >
+          Захиалгаа хянах
+        </Link>
+        <Link href="/catalog" className="glass press rounded-full px-6 py-3 text-sm font-semibold">
+          Үргэлжлүүлэн дэлгүүрлэх
+        </Link>
+      </div>
     </div>
   );
 }
