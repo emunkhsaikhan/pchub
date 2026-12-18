@@ -13,7 +13,7 @@ import { useSyncExternalStore } from "react";
  * them across devices.
  */
 
-function createStore<T>(key: string, empty: T, isValid: (value: unknown) => value is T) {
+export function createStore<T>(key: string, empty: T, isValid: (value: unknown) => value is T) {
   let cache: T | undefined;
   const listeners = new Set<() => void>();
 

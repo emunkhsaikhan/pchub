@@ -460,6 +460,11 @@
     animation: count-pop 260ms var(--ease-out);
   }
 
+  /* Admin: a short message rises a little as it fades in. */
+  .toast {
+    animation: toast-in 220ms var(--ease-out);
+  }
+
   /* Hide the number spinners on quantity and price fields. */
   .no-spin::-webkit-inner-spin-button,
   .no-spin::-webkit-outer-spin-button {
@@ -485,6 +490,13 @@
   }
 }
 
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
 /* Reduced motion: fewer, gentler animations, not none. Fades and colour
    changes stay; anything that moves or resizes happens at once. */
 @media (prefers-reduced-motion: reduce) {
@@ -499,6 +511,10 @@
   .lift:hover .lift-media,
   .press:active {
     transform: none;
+  }
+
+  .toast {
+    animation-name: fade-in;
   }
 
   /* Sheets fade in place instead of sliding or growing. */
