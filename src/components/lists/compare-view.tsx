@@ -4,9 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { CardAction } from "@/components/product/product-actions";
 import { Price, ProductMedia, StockLabel } from "@/components/product/product-bits";
-import { AlertIcon, CloseIcon, CompareIcon } from "@/components/icons";
+import { AlertIcon, CloseIcon, CompareIcon, ExternalIcon } from "@/components/icons";
 import type { Category, Product } from "@/data/catalog";
 import { cn } from "@/lib/cn";
+import { eloshapesUrl } from "@/lib/external-tools";
 import { compareStore, toggleIn, useHydrated } from "@/lib/stores";
 import { EmptyState } from "./wishlist-view";
 
@@ -38,6 +39,8 @@ export function CompareView({
   }
 
   const mixed = new Set(items.map((p) => p.category)).size > 1;
+  // Mice that EloShapes lists can be laid over each other there.
+  const shapes = items.flatMap((p) => (p.eloshapes ? [p.eloshapes] : []));
   const labels = [...new Set(items.flatMap((p) => p.specs.map(([label]) => label)))];
   const rows = [
     { label: "Ангилал", values: items.map((p) => categories.find((c) => c.slug === p.category)?.name ?? "—") },
@@ -56,7 +59,19 @@ export function CompareView({
         <p className="text-sm text-mute">
           <b className="font-semibold text-ink">{items.length}</b>/4 бараа
         </p>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          {shapes.length > 0 && (
+            <a
+              href={eloshapesUrl(shapes)}
+              target="_blank"
+              rel="noreferrer"
+              className="glass press flex h-10 items-center gap-2 rounded-full px-4 text-sm font-medium"
+            >
+              Хулганы хэлбэр харьцуулах
+              <ExternalIcon size={15} className="text-mute" />
+              <span className="sr-only">(EloShapes, шинэ цонхонд нээгдэнэ)</span>
+            </a>
+          )}
           {items.length > 1 && (
             <label className="glass flex h-10 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium">
               <input

@@ -179,6 +179,64 @@ export const BoltIcon = (props: IconProps) => <PathIcon d="M13 3L5 14h6l-1 7 8-1
 
 export const ChevronDownIcon = (props: IconProps) => <PathIcon d="M6 9l6 6 6-6" {...props} />;
 
+export const ChevronUpIcon = (props: IconProps) => <PathIcon d="M6 15l6-6 6 6" {...props} />;
+
+/** A link that leaves the site. */
+export const ExternalIcon = (props: IconProps) => (
+  <PathIcon d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" {...props} />
+);
+
+/** A speed dial: the FPS calculator. */
+export const GaugeIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M5 18a8.5 8.5 0 1 1 14 0M12 13.5l3.5-4.5" />
+    <circle cx="12" cy="13.5" r="1.3" />
+  </Icon>
+);
+
+// ── Admin ────────────────────────────────────────────────────────────
+
+export const OverviewIcon = (props: IconProps) => (
+  <PathIcon d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z" {...props} />
+);
+
+export const BoxIcon = (props: IconProps) => (
+  <PathIcon d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" {...props} />
+);
+
+export const ReceiptIcon = (props: IconProps) => (
+  <PathIcon d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" {...props} />
+);
+
+export const ImageIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M4 5h16v14H4zM4 16l4.5-4.5 4 4 3-3L20 17" />
+    <circle cx="9" cy="9.5" r="1.4" />
+  </Icon>
+);
+
+export const LogoutIcon = (props: IconProps) => (
+  <PathIcon d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9" {...props} />
+);
+
+export const EditIcon = (props: IconProps) => (
+  <PathIcon d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" {...props} />
+);
+
+export const CopyIcon = (props: IconProps) => (
+  <PathIcon d="M9 9h11v11H9zM5 15H4V4h11v1" {...props} />
+);
+
+export const UploadIcon = (props: IconProps) => (
+  <PathIcon d="M12 16V4M7 9l5-5 5 5M4 17v3h16v-3" {...props} />
+);
+
+export const MenuIcon = (props: IconProps) => <PathIcon d="M4 7h16M4 12h16M4 17h16" {...props} />;
+
+export const UserIcon = (props: IconProps) => (
+  <PathIcon d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0" {...props} />
+);
+
 const categoryGlyphs: Record<GlyphName, ReactNode> = {
   mouse: (
     <>

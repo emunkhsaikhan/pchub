@@ -2,6 +2,7 @@ import { getImageProps } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
+  ExternalIcon,
   FacebookIcon,
   InstagramIcon,
   TikTokIcon,
@@ -179,14 +180,21 @@ export function Footer() {
 }
 
 function FooterLinkItem({ link }: { link: FooterLink }) {
+  const className =
+    "inline-flex items-center gap-1.5 py-1.5 text-ink transition-colors duration-150 ease-out hover:text-accent";
   return (
     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <Link
-        href={link.href}
-        className="inline-block py-1.5 text-ink transition-colors duration-150 ease-out hover:text-accent"
-      >
-        {link.label}
-      </Link>
+      {link.external ? (
+        <a href={link.href} target="_blank" rel="noreferrer" className={className}>
+          {link.label}
+          <ExternalIcon size={13} className="text-mute" />
+          <span className="sr-only">(шинэ цонхонд нээгдэнэ)</span>
+        </a>
+      ) : (
+        <Link href={link.href} className={className}>
+          {link.label}
+        </Link>
+      )}
       {link.badge && (
         <span className="rounded-full bg-[#2f7f78] px-2 py-0.5 text-[11px] leading-4 font-semibold text-white">
           {link.badge}

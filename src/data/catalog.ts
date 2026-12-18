@@ -174,6 +174,12 @@ export type Product = {
   compat?: Compat;
   /** Ready PCs: the parts inside. */
   parts?: [slot: string, name: string][];
+  /**
+   * Mice: this model's name on eloshapes.com (the `p=` value of its compare
+   * link), which turns on the "compare shape" link. Left out when EloShapes
+   * does not list the mouse.
+   */
+  eloshapes?: string;
 };
 
 const img = (slug: string) => `/images/products/${slug}.jpg`;
@@ -182,6 +188,7 @@ export const products: Product[] = [
   // ── Mouse ───────────────────────────────────────────────────────────
   {
     slug: "atk-a9-air-shadow-white",
+    eloshapes: "atk-a9-air",
     name: "ATK A9 Air · Shadow White",
     brand: "ATK",
     category: "mouse",
@@ -206,6 +213,7 @@ export const products: Product[] = [
   },
   {
     slug: "logitech-g-pro-x-superlight-2",
+    eloshapes: "logitech-g-pro-x-superlight-2",
     name: "Logitech G PRO X Superlight 2 Black",
     brand: "Logitech",
     category: "mouse",
@@ -229,6 +237,7 @@ export const products: Product[] = [
   },
   {
     slug: "razer-deathadder-v3",
+    eloshapes: "razer-deathadder-v3",
     name: "Razer DeathAdder V3",
     brand: "Razer",
     category: "mouse",
@@ -249,6 +258,7 @@ export const products: Product[] = [
   },
   {
     slug: "pulsar-x2-v2-mini",
+    eloshapes: "pulsar-x2v2-mini",
     name: "Pulsar X2 V2 Mini White",
     brand: "Pulsar",
     category: "mouse",

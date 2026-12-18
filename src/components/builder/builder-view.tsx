@@ -10,11 +10,13 @@ import {
   CategoryGlyph,
   CheckIcon,
   CloseIcon,
+  GaugeIcon,
   LinkIcon,
   PlusIcon,
 } from "@/components/icons";
 import { cartLineFor } from "@/components/product/product-actions";
 import { Price, ProductMedia, StockLabel } from "@/components/product/product-bits";
+import { ToolLink } from "@/components/product/tool-link";
 import { Sheet } from "@/components/ui/sheet";
 import type { Product } from "@/data/catalog";
 import {
@@ -28,6 +30,7 @@ import {
 } from "@/lib/builder";
 import { cn } from "@/lib/cn";
 import { canBuy } from "@/lib/catalog";
+import { FPS_CALCULATOR_URL } from "@/lib/external-tools";
 import { formatPrice } from "@/lib/format";
 import { addToCart, buildStore, setCartOpen } from "@/lib/stores";
 
@@ -297,6 +300,13 @@ export function BuilderView({ parts }: { parts: Record<SlotId, Product[]> }) {
               Цэвэрлэх
             </button>
           </div>
+          <ToolLink
+            href={FPS_CALCULATOR_URL}
+            icon={<GaugeIcon size={18} />}
+            title="FPS тооцоолуур"
+            note="HowManyFPS дээр сонгосон процессор, видео картаа оруулаад FPS-ийг үзнэ"
+            className="mt-1"
+          />
           <p className="pt-1 text-center text-xs leading-relaxed text-mute">
             Угсралт, тохиргоог манай инженер хийж өгнө. Асуух зүйл байвал{" "}
             <Link href="/delivery" className="font-medium text-ink underline-offset-2 hover:underline">

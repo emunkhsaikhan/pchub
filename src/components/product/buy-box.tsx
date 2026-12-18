@@ -9,9 +9,11 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import {
+  CategoryGlyph,
   CheckIcon,
   ChevronDownIcon,
   ClockIcon,
+  GaugeIcon,
   LinkIcon,
   ReturnIcon,
   ShareIcon,
@@ -24,6 +26,7 @@ import type { Product } from "@/data/catalog";
 import { shopPolicy } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { canBuy, maxQty, stockState, storepayParts } from "@/lib/catalog";
+import { FPS_CALCULATOR_URL, eloshapesUrl } from "@/lib/external-tools";
 import { formatPrice } from "@/lib/format";
 import { addToCart, rememberViewed } from "@/lib/stores";
 import {
@@ -34,6 +37,7 @@ import {
   cartLineFor,
 } from "./product-actions";
 import { Price, ProductBadges, StockLabel } from "./product-bits";
+import { ToolLink } from "./tool-link";
 
 /** Price, stock, quantity, buy buttons and the shop's promises, beside the photo. */
 export function BuyBox({
@@ -116,6 +120,23 @@ export function BuyBox({
           <CompareButton slug={product.slug} variant="chip" />
           <ShareButton name={product.name} />
         </div>
+
+        {product.eloshapes && (
+          <ToolLink
+            href={eloshapesUrl([product.eloshapes])}
+            icon={<CategoryGlyph name="mouse" strokeWidth={1.9} className="size-[18px]" />}
+            title="Хэлбэр, хэмжээг харьцуулах"
+            note="EloShapes дээр өөр хулганатай давхарлаж үзнэ"
+          />
+        )}
+        {product.category === "pc" && (
+          <ToolLink
+            href={FPS_CALCULATOR_URL}
+            icon={<GaugeIcon size={18} />}
+            title="FPS тооцоолуур"
+            note="HowManyFPS дээр процессор, видео картаа сонгоод тоглоом бүрийн FPS-ийг үзнэ"
+          />
+        )}
 
         <ul className="grid gap-3 border-t border-ink/8 pt-5 text-[13px] sm:grid-cols-2">
           <Assurance

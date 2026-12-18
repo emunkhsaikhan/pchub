@@ -3,6 +3,8 @@
  * `catalog.ts`.
  */
 
+import { FPS_CALCULATOR_URL } from "@/lib/external-tools";
+
 export type NavItem = {
   label: string;
   href: string;
@@ -91,6 +93,8 @@ export const contact = {
 export type FooterLink = {
   label: string;
   href: string;
+  /** Another site: opens in a new tab. */
+  external?: boolean;
   /** A small teal tag after the link, e.g. "Нээлттэй" on open job posts. */
   badge?: string;
 };
@@ -115,6 +119,7 @@ export const footerColumns: FooterColumn[] = [
       { label: "Захиалга хянах", href: "/orders/track" },
       { label: "Хүргэлт ба төлбөр", href: "/delivery" },
       { label: "Буцаалт", href: "/delivery#returns" },
+      { label: "FPS тооцоолуур", href: FPS_CALCULATOR_URL, external: true },
     ],
   },
   {
